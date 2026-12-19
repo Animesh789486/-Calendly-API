@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CloudEagle Integration Studio</title>
+<meta name="claude:search" content="Interactive SaaS product prototype called Integration Studio. A user connects an app such as Calendly, lets AI analyze its API docs, picks a business use case and data, reviews modular generated Python code, runs a sandbox test with AI repair, then approves a production deploy and monitors it. Also has Notifications, Support and Settings sections. Uses demo data.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f6fb;--panel:#fff;--ink:#101a33;--mute:#5d6882;--line:#e2e7f1;--brand:#2150e8;--brandsoft:#e8eeff;--ok:#0f8a5f;--oksoft:#e3f6ee;--warn:#b25e00;--warnsoft:#fff2de;--bad:#c0262d;--badsoft:#fde8e9;--code:#0c1530;--codeink:#d9e2f7;--navy:#0d1b4c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1120;--panel:#131b30;--ink:#e8edf8;--mute:#98a5c0;--line:#25304d;--brand:#6b8cff;--brandsoft:#1b2850;--ok:#3fbf90;--oksoft:#10302a;--warn:#e0953a;--warnsoft:#33260f;--bad:#ef6b72;--badsoft:#3a1519;--code:#070c1a;--navy:#070f2b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1120;--panel:#131b30;--ink:#e8edf8;--mute:#98a5c0;--line:#25304d;--brand:#6b8cff;--brandsoft:#1b2850;--ok:#3fbf90;--oksoft:#10302a;--warn:#e0953a;--warnsoft:#33260f;--bad:#ef6b72;--badsoft:#3a1519;--code:#070c1a;--navy:#070f2b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,"Segoe UI",system-ui,sans-serif}
+h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.15rem;margin:0 0 6px}h3{font-size:1rem;margin:0 0 6px}p{margin:.2em 0 .8em}
+.sub{color:var(--mute);margin-bottom:18px}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:var(--navy);color:#cfd8f5;padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column}
+.brand{display:flex;gap:10px;align-items:center;color:#fff;font-weight:700;margin:0 8px 24px}.brand i{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#4f7bff,#22c3a6);display:block}.brand small{display:block;font-weight:400;color:#9fb0e0;font-size:.75rem}
+aside button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;color:inherit;padding:10px 12px;border-radius:8px;font:inherit;cursor:pointer;margin-bottom:2px}
+aside button b{width:22px;text-align:center;opacity:.8}aside button:hover{background:rgba(255,255,255,.07)}aside button.on{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
+.sep{border-top:1px solid rgba(255,255,255,.12);margin:12px 0}
+.content{min-width:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 32px;background:var(--panel);border-bottom:1px solid var(--line)}
+header .crumb{color:var(--mute)}main{padding:26px 32px;max-width:1040px}
+.chip{display:inline-block;padding:3px 11px;border-radius:99px;font-size:.8rem;font-weight:600;border:1px solid var(--line);background:var(--bg)}
+.chip.demo{background:var(--warnsoft);color:var(--warn);border-color:transparent}.chip.live,.chip.ok{background:var(--oksoft);color:var(--ok);border-color:transparent}.chip.warn{background:var(--warnsoft);color:var(--warn);border-color:transparent}.chip.bad{background:var(--badsoft);color:var(--bad);border-color:transparent}.chip.info{background:var(--brandsoft);color:var(--brand);border-color:transparent}
+.steps{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap}.stp{flex:1;min-width:110px;border-top:4px solid var(--line);padding-top:6px;font-size:.85rem;color:var(--mute);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font-family:inherit}.stp.done{border-color:var(--ok);color:var(--ink)}.stp.cur{border-color:var(--brand);color:var(--brand);font-weight:600}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 1px 2px rgba(16,26,51,.04)}
+.hero{background:linear-gradient(120deg,var(--navy),#2150e8);color:#fff;border-radius:14px;padding:26px;margin-bottom:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}.hero p{color:#cdd8ff;margin:0}.hero h1{color:#fff}
+.btn,.btn2{font:inherit;font-weight:600;padding:10px 18px;border-radius:8px;cursor:pointer;border:1px solid var(--brand)}.btn{background:var(--brand);color:#fff}.btn2{background:none;color:var(--brand)}.hero .btn{background:#fff;color:var(--navy);border-color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+input[type=text],select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+label.l{display:block;font-weight:600;margin:12px 0 4px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:.8rem;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}.scroll{overflow-x:auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}.tile b{display:block;font-size:1.6rem}.tile span{color:var(--mute);font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.pick{display:block;text-align:left;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;width:100%}.pick.on{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);background:var(--brandsoft)}.pick small{display:block;color:var(--mute)}.pick .em{font-size:1.4rem}
+.note{border-left:4px solid var(--warn);background:var(--warnsoft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}.note.ok{border-color:var(--ok);background:var(--oksoft)}.note.bad{border-color:var(--bad);background:var(--badsoft)}.note.info{border-color:var(--brand);background:var(--brandsoft)}
+.ai{display:flex;gap:12px;margin:12px 0}.ai i{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#4f7bff,#22c3a6);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal}.ai div{background:var(--brandsoft);border-radius:4px 12px 12px 12px;padding:10px 14px}
+.stg{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.stg:last-child{border:0}.dot{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.8rem}.stg.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}.stg.run .dot{border-color:var(--brand);color:var(--brand)}.stg.wait{opacity:.5}
+.rr{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;background:var(--panel)}.rr input{margin-top:5px}.rr .m{flex:1}.rr small{color:var(--mute);display:block}code{font:12px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);padding:1px 5px;border-radius:4px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}.tabs button{background:none;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:7px 13px;font:inherit;color:var(--ink);cursor:pointer}.tabs button.on{background:var(--code);color:var(--codeink);border-color:var(--code)}
+pre{margin:0;background:var(--code);color:var(--codeink);padding:16px;border-radius:0 8px 8px 8px;overflow-x:auto;font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;max-height:400px}
+.log{background:var(--code);color:var(--codeink);padding:12px;border-radius:8px;font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;min-height:110px;white-space:pre-wrap;margin-top:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.chips button{border:1px solid var(--line);background:none;color:var(--ink);padding:4px 12px;border-radius:99px;font:inherit;cursor:pointer}.chips button.on{border-color:var(--brand);color:var(--brand)}
+.ov{position:fixed;inset:0;background:rgba(8,14,36,.65);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;overflow:auto}.ovc{background:var(--panel);border-radius:14px;padding:24px;max-width:940px;width:100%}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:16px 0}.node{position:relative;text-align:center;opacity:.5}.node.cur,.node.done{opacity:1}.node b{display:block}.node small{color:var(--mute)}.node:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:12px;color:var(--mute)}
+.ic{width:46px;height:46px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;border:2px solid var(--line)}.ic.you{border-color:var(--brand)}.ic.ce{border-color:var(--ok)}.ic.cal{border-color:var(--warn)}.node.cur .ic{box-shadow:0 0 0 5px var(--brandsoft)}.node.done .ic{background:var(--ok);border-color:var(--ok);color:#fff}
+.lane{font-size:.8rem;padding:2px 10px;border-radius:99px;border:2px solid;margin-right:6px}.lane.you{border-color:var(--brand)}.lane.ce{border-color:var(--ok)}.lane.cal{border-color:var(--warn)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand);transition:width .6s}.detail{background:var(--bg);border-radius:8px;padding:12px;margin:14px 0;min-height:76px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:8px;z-index:60;display:none}
+#nav2{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}
+.bdg{margin-left:auto;background:rgba(255,255,255,.2);border-radius:99px;padding:0 8px;font-size:.75rem}
+.usr{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.08);border-radius:10px;padding:10px;margin-top:10px;color:#fff}.usr small{color:#9fb0e0}.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#4f7bff,#22c3a6);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.sw{appearance:none;-webkit-appearance:none;width:40px;height:22px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none;border:0;margin:0}.sw:checked{background:var(--brand)}.sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}.sw:checked::after{left:21px}.sw:disabled{opacity:.55;cursor:not-allowed}
+@media (max-width:820px){.app{grid-template-columns:1fr}aside{position:static;height:auto;display:flex;flex-direction:row;overflow-x:auto;padding:8px}#nav,#nav2{display:flex;margin:0;padding:0;border:0}.usr{display:none}.brand,.sep{display:none}aside button{white-space:nowrap;width:auto}header,main{padding:14px 16px}.flow{grid-template-columns:1fr}.node{text-align:left;display:flex;gap:12px;align-items:center}.node .ic{margin:0;flex:none}.node:not(:last-child)::after{display:none}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside><div class="brand"><i></i><div>CloudEagle<small>Integration Studio</small></div></div><div id="nav"></div><div id="nav2"></div></aside>
+<div class="content"><header id="top"></header><main id="main"></main></div>
+</div>
+<div id="toast" role="status"></div>
+<script>
+var $=function(i){return document.getElementById(i)};
+var S={pg:0,app:"Calendly",url:"https://developer.calendly.com/api-docs/",authKind:"Personal access token (internal use)",authOk:false,an:0,run:false,uc:"",data:{users:1,events:1,usage:1},range:"Last 30 days",freq:"Daily",vn:1,fix:0,tab:0,sb:"idle",bug:false,log:"",appr:false,prod:false,anon:true,st:"Draft",hist:"all",tk:[["CE-2038","Slack token renewal help","Resolved","Dec 8"]],set:{nFail:1,nAppr:1,nApi:1,nWeekly:0,chan:"Email",ro:1,needappr:1,mask:1,timeout:"60 seconds",model:"Claude Sonnet (proposed)",opus:0,theme:"System",name:"Animesh Patra",email:"animesh@acme.com"},nf:[{k:"bad",tag:"Failed",t:"Slack sync failed: access key expired",d:"The daily sync stopped on Dec 8 because the token expired. Renew the key to resume.",w:"Dec 8",a:"Open Overview",go:0,u:1},{k:"warn",tag:"Approval needed",t:"Zoom integration is waiting for approval",d:"The sandbox test passed on Dec 12. A person with approver rights must review it before it goes live.",w:"Dec 12",a:"Review in Deploy",go:5,u:1},{k:"warn",tag:"Warning",t:"Okta sync skipped 3 users",d:"Three users had no email address and were left out of the Dec 10 sync.",w:"Dec 10",a:"Open Overview",go:0,u:1},{k:"info",tag:"API change",t:"Calendly documentation has changed",d:"New or renamed scopes were detected. Re-run the AI analysis before the next deploy.",w:"Dec 14",a:"Re-analyze",go:1,u:1},{k:"ok",tag:"Summary",t:"Weekly integration summary",d:"10 of 12 integrations are healthy and 2 need attention.",w:"Dec 13",u:0}]};
+var PAGES=["Overview","Connect & Analyze","Configure Data","AI Code Studio","Validate & Test","Deploy & Monitor","Safeguards & AI","Notifications","Support","Settings"];
+var ICON=["▦","⌕","☰","‹/›","✔","▲","⛨","🔔","🛟","⚙"];
+var STEPN=["Connect","Configure","Generate","Test","Deploy"];
+var APPS=[["Calendly","📅","Scheduling"],["Zoom","🎥","Video meetings"],["Slack","💬","Messaging"],["Salesforce","☁️","CRM"],["HubSpot","🧲","Marketing and CRM"]];
+var RES=[["users","Users","Name, email and join date","/organization_memberships","organizations:read","users.py","Native"],["roles","Roles and admin rights","Owner, admin or user","/organization_memberships","organizations:read","users.py","Native"],["active","Account status","Members currently in the organization","/organization_memberships","organizations:read","users.py","Native"],["invites","Pending invitations","Invited but not yet joined","/organizations/{uuid}/invitations","organizations:read","users.py","Native"],["groups","Teams and groups","Which team each person belongs to","/groups","groups:read","org.py","Native"],["etypes","Event types","Meeting types each person offers","/event_types","event_types:read","org.py","Native"],["routing","Routing forms","Forms that route visitors","/routing_forms","routing_forms:read","org.py","Native"],["hooks","Webhook subscriptions","Outside tools receiving data","/webhook_subscriptions","webhooks:read","org.py","Native"],["events","Scheduled events","Meetings in the date range","/scheduled_events","scheduled_events:read","events.py","Native"],["cancel","Cancellations","Also fetches status=canceled events","/scheduled_events?status=canceled","scheduled_events:read","analytics.py","Native"],["usage","Usage by user","Meetings hosted per user. Calculated from events, since there is no usage endpoint.","(calculated from /scheduled_events)","scheduled_events:read","analytics.py","Calculated"],["audit","Audit log","Who changed what and when","/activity_log_entries","activity_log:read","audit.py","Enterprise only"]];
+var UCS=[["sync","👥","Employee and team synchronization","Users, roles, teams and account status",["users","roles","active","groups"]],["analytics","📈","Meeting and usage analytics","Scheduled events and meetings hosted per user",["events","usage","cancel"]],["license","🪑","License utilization analysis","Find inactive users and possible unused seats",["users","roles","active","usage","invites"]]];
+var MODS={"client.py":"API communication and authentication","error_handler.py":"Handle API errors and retries","pagination.py":"Retrieve all pages of results","users.py":"Retrieve users, roles and invitations","events.py":"Retrieve scheduled events","analytics.py":"Calculate meeting usage and cancellations","org.py":"Teams, event types, routing forms, webhooks","audit.py":"Enterprise activity log","main.py":"Execute the integration"};
+var HIST=[["Dec 15","Slack","Daily sync completed","412 users","Automatic","ok"],["Dec 14","Okta","Daily sync completed","1,206 users","Automatic","ok"],["Dec 12","Zoom","Sandbox test passed","24 users","Animesh P.","ok"],["Dec 10","Okta","Sync finished, 3 users skipped (no email)","1,203 users","Automatic","warn"],["Dec 8","Slack","Sync failed: access key expired","","Automatic","bad"],["Dec 8","Slack","Key renewed, sync re-run","409 users","Rahul M.","ok"],["Dec 5","Zoom","New code version v2 generated","","Animesh P.","ok"],["Nov 28","Slack","Deployed to production as v3","405 users","Rahul M.","ok"],["Nov 24","Zoom","Sandbox test failed, fixed by AI","","Animesh P.","bad"],["Nov 20","Okta","Rolled back to v2 after data mismatch","","Rahul M.","warn"]];
+var CODE={"client.py":`import logging, time, requests
+from error_handler import handle, ApiError
+
+log = logging.getLogger("calendly")
+BASE = "https://api.calendly.com"
+
+class Client:
+    def __init__(self, token, timeout=15, retries=4):
+        self.s = requests.Session()
+        self.s.headers["Authorization"] = f"Bearer {token}"  # from the vault
+        self.timeout, self.retries = timeout, retries
+
+    def get(self, path, params=None):
+        for n in range(self.retries):
+            r = self.s.get(BASE + path, params=params, timeout=self.timeout)
+            log.info("GET %s -> %s", path, r.status_code)  # headers never logged
+            wait = handle(r, n)
+            if wait is None:
+                return r.json()
+            time.sleep(wait)
+        raise ApiError(f"Gave up on {path}")`,
+"error_handler.py":`class ApiError(Exception):
+    pass
+
+def handle(resp, attempt):
+    """Return seconds to wait, or None when the response is usable."""
+    if resp.status_code == 429:
+        return int(resp.headers.get("Retry-After", 2 ** attempt))
+    if resp.status_code >= 500:
+        return 2 ** attempt
+    if resp.status_code == 401:
+        raise ApiError("Token invalid or expired. Reconnect Calendly.")
+    if resp.status_code == 403:
+        raise ApiError("Missing scope, or your plan does not allow this call.")
+    resp.raise_for_status()
+    return None`,
+"pagination.py":`def paginate(client, path, params=None):
+    params = dict(params or {}, count=100)
+    while True:
+        body = client.get(path, params)
+        yield from body["collection"]
+        token = body["pagination"].get("next_page_token")
+        if not token:
+            return
+        params["page_token"] = token`,
+"users.py":`from pagination import paginate
+
+def org_uri(client):
+    return client.get("/users/me")["resource"]["current_organization"]
+
+def list_users(client):
+    org = org_uri(client)
+    for m in paginate(client, "/organization_memberships", {"organization": org}):
+        u = m["user"]
+        yield {"uri": u["uri"], "name": u["name"], "email": u["email"],
+               "role": m["role"], "created_at": m["created_at"]}`,
+"inv":`
+def list_invitations(client):
+    uuid = org_uri(client).rsplit("/", 1)[-1]
+    yield from paginate(client, f"/organizations/{uuid}/invitations")`,
+"events.py":`from pagination import paginate
+
+def list_events(client, org, since, until, status="active"):
+    p = {"organization": org, "min_start_time": since,
+         "max_start_time": until, "status": status}
+    return paginate(client, "/scheduled_events", p)`,
+"analytics.py":`from collections import Counter
+from events import list_events
+
+def meetings_per_user(client, org, since, until):
+    """No usage endpoint exists, so activity is counted from scheduled events."""
+    counts = Counter()
+    for ev in list_events(client, org, since, until):
+        for m in ev.get("event_memberships", []):
+            counts[m["user"]] += 1
+    return counts
+
+def cancellations(client, org, since, until):
+    return sum(1 for _ in list_events(client, org, since, until, "canceled"))`,
+"org.py":`from pagination import paginate
+
+def list_resource(client, path, org):
+    """Used for /groups, /event_types and /routing_forms."""
+    return paginate(client, path, {"organization": org})
+
+def list_webhooks(client, org):
+    # /webhook_subscriptions requires a scope: organization, user or group
+    return paginate(client, "/webhook_subscriptions",
+                    {"organization": org, "scope": "organization"})`,
+"audit.py":`from pagination import paginate
+
+def activity_log(client, org, since):
+    # Enterprise plan only. Returns 403 on other plans, handled by error_handler.
+    return paginate(client, "/activity_log_entries",
+                    {"organization": org, "min_occurred_at": since})`};
+function on(k){return !!S.data[k]}
+function sel(){return RES.filter(function(r){return on(r[0])})}
+function ver(){return "v"+S.vn+(S.fix?"."+S.fix:"")}
+function scopes(){var a=["users:read"];sel().forEach(function(r){if(a.indexOf(r[4])<0)a.push(r[4])});return a}
+var WHY={"users:read":"Required to identify the authenticated Calendly user and find your organization (/users/me). Always needed.","organizations:read":"Required to retrieve organization memberships, invitations and roles.","scheduled_events:read":"Required to retrieve scheduled and canceled meeting information.","groups:read":"Required to retrieve teams and groups.","event_types:read":"Required to list the meeting types each person offers.","routing_forms:read":"Required to list routing forms.","webhooks:read":"Required to list webhook subscriptions.","activity_log:read":"Required to read the audit log (Enterprise plans only)."};
+function permReview(){return '<div class="card" style="background:var(--bg);box-shadow:none"><h3>Permission review</h3><p class="sub" style="margin-bottom:6px">Generated from your selected data. Change the selection in Configure Data to update it.</p>'+scopes().map(function(s){return '<div class="rr"><div class="m"><code>'+s+'</code> '+chip("ok","Read-only")+'<small>'+WHY[s]+'</small></div></div>'}).join("")+'</div>'}
+function files(){var f={},ev=on("events")||on("cancel")||on("usage"),an=on("usage")||on("cancel"),og=on("groups")||on("etypes")||on("routing")||on("hooks");
+f["client.py"]=CODE["client.py"];f["error_handler.py"]=CODE["error_handler.py"];f["pagination.py"]=CODE["pagination.py"];f["users.py"]=CODE["users.py"]+(on("invites")?CODE.inv:"");
+if(ev)f["events.py"]=CODE["events.py"];if(an)f["analytics.py"]=CODE["analytics.py"];if(og)f["org.py"]=CODE["org.py"];if(on("audit"))f["audit.py"]=CODE["audit.py"];
+var L=["import os, logging","from client import Client","from users import org_uri, list_users"+(on("invites")?", list_invitations":"")];
+if(ev)L.push("from events import list_events");
+if(an)L.push("from analytics import "+[on("usage")?"meetings_per_user":"",on("cancel")?"cancellations":""].filter(Boolean).join(", "));
+if(og)L.push("from org import "+[on("groups")||on("etypes")||on("routing")?"list_resource":"",on("hooks")?"list_webhooks":""].filter(Boolean).join(", "));if(on("audit"))L.push("from audit import activity_log");
+L.push("","logging.basicConfig(level=logging.INFO)","","def run(since, until):","    client = Client(os.environ[\"CALENDLY_TOKEN\"])","    org = org_uri(client)","    out = {}");
+if(on("users")||on("roles")||on("active"))L.push("    out[\"users\"] = list(list_users(client))");
+if(on("invites"))L.push("    out[\"invitations\"] = list(list_invitations(client))");
+if(on("events"))L.push("    out[\"events\"] = list(list_events(client, org, since, until))");
+if(on("usage"))L.push("    out[\"meetings_per_user\"] = dict(meetings_per_user(client, org, since, until))");
+if(on("cancel"))L.push("    out[\"canceled\"] = cancellations(client, org, since, until)");
+[["groups","/groups"],["etypes","/event_types"],["routing","/routing_forms"]].forEach(function(x){if(on(x[0]))L.push("    out[\""+x[0]+"\"] = list(list_resource(client, \""+x[1]+"\", org))")});
+if(on("hooks"))L.push("    out[\"hooks\"] = list(list_webhooks(client, org))");
+if(on("audit"))L.push("    out[\"audit\"] = list(activity_log(client, org, since))");
+L.push("    return out");f["main.py"]=L.join("\n");return f}
+function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2600)}
+function cur(){return APPS.filter(function(a){return a[0]===S.app})[0]}
+function go(n){S.pg=n;render();window.scrollTo(0,0)}
+function chip(c,t){return '<span class="chip '+c+'">'+t+'</span>'}
+function stChip(){var m={Draft:"",Analyzing:"info",Generated:"info",Testing:"warn",Approved:"ok",Live:"live"};return chip(m[S.st]||"",S.st)}
+
+function render(){
+var nb=function(i){return '<button data-p="'+i+'" class="'+(i===S.pg?'on':'')+'"><b>'+ICON[i]+'</b>'+PAGES[i]+(i===7&&unread()?'<span class="bdg">'+unread()+'</span>':'')+'</button>'};
+$("nav").innerHTML=[0,1,2,3,4,5,6].map(nb).join("");
+$("nav2").innerHTML=[7,8,9].map(nb).join("")+'<div class="usr"><div class="av">AP</div><div><b>'+S.set.name+'</b><br><small>animesh@2004</small></div></div>';
+$("top").innerHTML='<div><span class="crumb">Integrations / </span><b>'+(S.pg&&S.pg<6?S.app+' integration':PAGES[S.pg])+'</b></div><div class="row">'+chip("demo","Demo data: results are simulated")+(S.pg&&S.pg<6?stChip():"")+'</div>';
+var h="";
+if(S.pg>=1&&S.pg<=5){h+='<div class="steps">'+STEPN.map(function(n,i){var c=i+1<S.pg?'done':i+1===S.pg?'cur':'';return '<button class="stp '+c+'" data-p="'+(i+1)+'">'+(c==='done'?'✓ ':(i+1)+'. ')+n+'</button>'}).join("")+'</div>'}
+h+=[pOver,pConn,pConf,pCode,pTest,pDeploy,pSafe,pNotif,pSupp,pSet][S.pg]();
+$("main").innerHTML=h;bind()}
+
+function pOver(){var L=HIST.slice();if(S.prod)L.unshift(["Dec 16","Calendly","Deployed to production as "+ver(),"24 users","You","ok"]);
+var f=S.hist,v=L.filter(function(r){return f==="all"||(f==="ok"?r[5]==="ok":r[5]!=="ok")});
+var rows=[["Okta","Users","Live","ok","2 hours ago"],["Slack","Users, activity","Needs attention","warn","Yesterday"],["Zoom","Users","Testing","info","3 days ago"]];
+if(S.prod)rows.unshift(["Calendly","Users, usage","Live","ok","Just now"]);else if(S.st!=="Draft")rows.unshift(["Calendly","Users, usage",S.st,"info","Today"]);
+return `<div class="hero"><div><h1>Integration Studio</h1><p>Build, test and deploy integrations with AI.</p></div><button class="btn" data-p="1">+ Create a new integration</button></div>
+<div class="tiles"><div class="tile"><b>${12+(S.prod?1:0)}</b><span>Integrations</span></div><div class="tile"><b>${10+(S.prod?1:0)}</b><span>Healthy</span></div><div class="tile"><b>2</b><span>Need attention</span></div><div class="tile"><b>${L.length}</b><span>Events in 30 days</span></div></div>
+<div class="card scroll"><h2>Your integrations</h2><table><tr><th>App</th><th>Data</th><th>Status</th><th>Last run</th></tr>${rows.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+chip(r[3],r[2])+'</td><td>'+r[4]+'</td></tr>'}).join("")}</table><p class="sub" style="margin:8px 0 0">Showing a sample of 12. Demo data.</p></div>
+<div class="card scroll"><h2>Activity, last 30 days</h2><div class="chips row" style="margin:8px 0">${[["all","All"],["ok","Succeeded"],["issue","Needs attention"]].map(function(x){return '<button data-h="'+x[0]+'" class="'+(f===x[0]?'on':'')+'">'+x[1]+'</button>'}).join("")}</div>
+<table><tr><th>Date</th><th>App</th><th>What happened</th><th>Records</th><th>By</th><th>Status</th></tr>${v.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+(r[3]||'—')+'</td><td>'+r[4]+'</td><td>'+chip(r[5],{ok:"Success",warn:"Warning",bad:"Failed"}[r[5]])+'</td></tr>'}).join("")}</table></div>`}
+
+var STG=[["Documentation detected","Calendly API documentation URL received and fetched."],["API structure extracted","Endpoints, authentication, parameters, response schemas and pagination identified."],["Business requirements mapped","Employee details and meeting activity mapped to Calendly API resources."],["Integration plan created","API operations, permissions and code modules listed for your review."]];
+function pConn(){var a=cur(),ok=a[0]==="Calendly";
+var h=`<h1>Connect and analyze</h1><p class="sub">Choose an app and its API documentation. AI reads it and works out how to integrate.</p>
+<div class="card"><h3>1. Application</h3><div class="grid">${APPS.map(function(x){return '<button class="pick '+(x[0]===S.app?'on':'')+'" data-a="'+x[0]+'"><span class="em">'+x[1]+'</span> <b>'+x[0]+'</b><small>'+x[2]+'</small></button>'}).join("")}</div>
+${ok?"":'<div class="note"><b>'+a[0]+' is not available yet.</b> This prototype generates code for Calendly only. Select Calendly to continue.</div>'}</div>`;
+if(!ok)return h;
+h+=`<div class="card"><h3>2. Documentation and authentication</h3><label class="l" for="url">Documentation URL</label><input type="text" id="url" value="${S.url}">
+<label class="l" for="auth">Authentication method</label><select id="auth" data-s="authKind">${["Personal access token (internal use)","OAuth (public apps)"].map(function(x){return '<option'+(S.authKind===x?' selected':'')+'>'+x+'</option>'}).join("")}</select>
+${permReview()}<div class="note info"><b>AI-proposed configuration:</b> ${S.authKind.indexOf("Personal")===0?"Personal access token sent as a Bearer header, with only the scopes needed for your selected data.":"OAuth 2.1 authorization flow with PKCE for an app other customers will install, with the same scopes."} Credentials go to the vault, never to the model. Access also depends on the account’s role: an admin or owner can reach organization-wide data, an ordinary user cannot.<label style="display:flex;gap:8px;margin-top:8px"><input type="checkbox" id="aok" ${S.authOk?'checked':''}> I confirm this configuration</label></div>
+<button class="btn" id="an" ${S.authOk&&!S.run?'':'disabled'}>${S.run?'Analyzing…':'Analyze with AI'}</button></div>`;
+if(S.an>0||S.run){h+=`<div class="card"><h3>AI documentation analysis</h3>${STG.map(function(s,i){var c=i<S.an?'done':i===S.an&&S.run?'run':'wait';return '<div class="stg '+c+'"><div class="dot">'+(c==='done'?'✓':i+1)+'</div><div><b>'+s[0]+'</b><br><span class="sub" style="margin:0">'+s[1]+'</span></div></div>'}).join("")}`;
+if(S.an>=4)h+=`<div class="ai"><i>AI</i><div>I identified the organization membership and scheduled events resources. I’ll use these to retrieve team members and calculate meeting activity per user.</div></div><div class="note ok">Plan: read-only calls to <code>/users/me</code>, <code>/organization_memberships</code>, <code>/scheduled_events</code> and optional resources you choose next. Cursor pagination through <code>page_token</code>.</div><button class="btn" data-p="2">Continue to configure data</button>`;
+h+='</div>'}
+return h}
+
+function pConf(){var sc=scopes();
+return `<h1>Configure data</h1><p class="sub">Tell us why you need this integration. AI selects the right endpoints and permissions.</p>
+<div class="card"><h3>Business use case</h3><div class="grid">${UCS.map(function(u){return '<button class="pick '+(S.uc===u[0]?'on':'')+'" data-u="'+u[0]+'"><span class="em">'+u[1]+'</span> <b>'+u[2]+'</b><small>'+u[3]+'</small></button>'}).join("")}</div></div>
+<div class="card"><div class="row" style="justify-content:space-between"><h3>Data resources <span class="chip info">${Object.keys(S.data).filter(on).length} selected</span></h3></div>
+${RES.map(function(r){var t=r[6]==="Native"?"":chip(r[6]==="Calculated"?"info":"warn",r[6]);return '<label class="rr"><input type="checkbox" data-k="'+r[0]+'" '+(on(r[0])?'checked':'')+'><div class="m"><b>'+r[1]+'</b> '+t+'<small>'+r[2]+'</small><small><code>'+r[3]+'</code> needs <code>'+r[4]+'</code></small></div></label>'}).join("")}
+${permReview()}<p class="sub">Verify scope names against Calendly’s current docs before production use.</p>
+${on("audit")?'<div class="note"><b>Audit log is an Enterprise endpoint.</b> It returns an error on other Calendly plans.</div>':''}
+<div class="row"><div style="flex:1;min-width:180px"><label class="l" for="rng">Date range</label><select id="rng" data-s="range">${["Last 30 days","Last 90 days","Last 12 months"].map(function(x){return '<option'+(S.range===x?' selected':'')+'>'+x+'</option>'}).join("")}</select></div><div style="flex:1;min-width:180px"><label class="l" for="frq">Refresh</label><select id="frq" data-s="freq">${["Daily","Weekly","Monthly"].map(function(x){return '<option'+(S.freq===x?' selected':'')+'>'+x+'</option>'}).join("")}</select></div></div></div>
+<button class="btn" id="gen" ${Object.keys(S.data).filter(on).length?'':'disabled'}>Generate integration with AI</button>`}
+
+function pCode(){var f=files(),names=Object.keys(f);if(S.tab>=names.length)S.tab=0;
+var map=sel().map(function(r){return '<tr><td>'+r[1]+'</td><td><code>'+r[3]+'</code></td><td><code>'+r[4]+'</code></td><td><code>'+r[5]+'</code></td><td>'+chip(r[6]==="Native"?"ok":r[6]==="Calculated"?"info":"warn",r[6])+'</td></tr>'}).join("");
+return `<h1>AI Code Studio</h1><p class="sub">Code is generated from your selections, so every file below exists because you asked for it.</p>
+<div class="row" style="margin-bottom:12px">${chip("info","Version "+ver())}${chip("","Proposed model: Claude Sonnet")}${chip("","Python")}${chip("",names.length+" modules")}<span style="flex:1"></span><button class="btn2" id="regen">Regenerate</button><button class="btn2" id="zip">Download ZIP (demo)</button></div>
+<div class="card scroll"><h3>Integration architecture</h3><table><tr><th>Module</th><th>Responsibility</th></tr>${names.map(function(n){return '<tr><td><code>'+n+'</code></td><td>'+MODS[n]+'</td></tr>'}).join("")}</table></div>
+<div class="card"><h3>Generated code</h3><div class="tabs">${names.map(function(n,i){return '<button data-t="'+i+'" class="'+(i===S.tab?'on':'')+'">'+n+'</button>'}).join("")}</div><pre>${esc(f[names[S.tab]])}</pre></div>
+<div class="card scroll"><h3>Endpoint and permission map</h3><table><tr><th>Data</th><th>Endpoint</th><th>Permission</th><th>Module</th><th>Type</th></tr>${map}</table></div>
+<div class="card"><h3>Plain-language summary</h3><p>This code reads your ${S.app} data and cannot create, change or delete anything. It retries politely when rate-limited, walks through every page, and logs requests without ever logging your token.</p></div>
+<button class="btn" data-p="4">Continue to validate and test</button>`}
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+var CATS=["Authentication","API connectivity","Data retrieval","Pagination","Rate-limit handling","Data privacy and logging"];
+function pTest(){var p=S.sb==="pass",fl=S.sb==="fail",done=p||fl;
+var h=`<h1>Validate and test</h1><p class="sub">Security checks run first. Then the code runs in an isolated sandbox. Nothing touches production yet.</p>
+<div class="card scroll"><h3>Automatic security checks</h3><table>${[["Syntax and lint","Pass"],["Secret scan: no hard-coded tokens","Pass"],["Only api.calendly.com is called","Pass"],["Write calls (POST, PUT, DELETE)","None found"],["Endpoints exist in the API spec",sel().length+" of "+sel().length],["Requested scopes are the minimum needed",scopes().length+" read-only scopes"]].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+chip("ok",r[1])+'</td></tr>'}).join("")}</table></div>
+<div class="card"><h3>Sandbox test</h3><p class="sub" style="margin-bottom:8px">Locked container, network limited to api.calendly.com, 60 second limit. Logs and results below are simulated.</p>
+<div class="row"><label><input type="checkbox" id="anon" ${S.anon?'checked':''}> Mask names and emails</label><label><input type="checkbox" id="bug" ${S.bug?'checked':''}> Inject a bug to see AI repair</label><span style="flex:1"></span><button class="btn" id="run" ${S.sb==="running"?'disabled':''}>${done?'Run again':'Run sandbox test'}</button></div>
+<div class="log" id="log">${S.log||"Waiting for a test run."}</div></div>`;
+if(!done)return h+`<div class="card" style="border-style:dashed"><b>What you’ll see after the test</b><p class="sub" style="margin:4px 0 0">A scored test report across six categories, sample records, and, if something fails, an AI diagnosis with a suggested fix.</p></div>`;
+var n=fl?5:6,nm=S.anon?["A*** R***","B*** O***","C*** W***"]:["Asha Rao","Ben Ortiz","Chen Wei"],em=S.anon?["a***@a***.com","b***@a***.com","c***@a***.com"]:["asha.rao@acme.com","ben.ortiz@acme.com","chen.wei@acme.com"];
+h+=`<div class="card"><div class="row" style="justify-content:space-between"><h3>Sandbox test report</h3>${chip("demo","Demo")}${fl?chip("bad","Failed"):chip("ok","Passed")}</div>
+<div class="tiles"><div class="tile"><b>${n}/6</b><span>Test cases passed</span></div><div class="tile"><b>0</b><span>Write operations</span></div><div class="tile"><b>24</b><span>Sample users found</span></div><div class="tile"><b>6.4s</b><span>Illustrative duration</span></div></div>
+<table>${CATS.map(function(c,i){var bad=fl&&i===3;return '<tr><td>'+c+'</td><td>'+chip(bad?"bad":"ok",bad?"Failed":"Passed")+'</td></tr>'}).join("")}</table></div>`;
+if(fl)h+=`<div class="card"><h3>AI repair workflow</h3><div class="row" style="margin-bottom:8px">${chip("bad","1. Test failed")}${chip("info","2. AI diagnosis")}${chip("info","3. Suggested fix")}${chip("","4. You approve, then re-test")}</div><div class="ai"><i>AI</i><div><b>Pagination test failed.</b> Page 2 of <code>/scheduled_events</code> returned the same 100 records as page 1, so the totals were inflated.</div></div>
+<div class="note bad"><b>Likely cause:</b> the next page token was read but not passed into the following request.</div><p class="sub">What the AI did: compared record IDs across page 1 and page 2, found 100 duplicates, then traced the request parameters in <code>pagination.py</code>. Nothing is applied until you click the button below, and the whole sandbox test runs again afterwards.</p><b>Suggested fix</b><pre style="border-radius:8px;margin:6px 0 12px">- params = dict(params or {}, count=100)   # token never updated
++ params = dict(params or {}, count=100)
++ ...
++ params["page_token"] = token            # pass it into the next call</pre><button class="btn" id="fix">Apply AI fix and re-test</button></div>`;
+else h+=`${S.fix?'<div class="note ok"><b>AI repair verified.</b> Version '+ver()+' passed all 6 tests after the pagination fix.</div>':''}<div class="card scroll"><h3>Sample records</h3><table><tr><th>Name</th><th>Email</th><th>Role</th><th>Meetings</th></tr>${nm.map(function(x,i){return '<tr><td>'+x+'</td><td>'+em[i]+'</td><td>'+["Admin","User","Owner"][i]+'</td><td>'+[38,17,29][i]+'</td></tr>'}).join("")}</table><p class="sub" style="margin:8px 0 0">Showing 3 of 24 records.</p></div><button class="btn" data-p="5">Continue to deploy</button>`;
+return h}
+
+var STEPS=[["You","👤","You approve","Your approval is saved with today’s date, so there is a record of who said yes."],["CloudEagle","🔐","Key goes in the vault","Your Calendly key is locked in an encrypted vault. Not even the AI can see it."],["Calendly","🔌","We connect to Calendly","We use your key to ask Calendly for information. We can only read, never change anything."],["Calendly","📥","Calendly sends the data","Information arrives a page at a time. If Calendly says wait, we wait."],["CloudEagle","🧹","We tidy and check","Duplicates are removed and people are matched to your employee list."],["CloudEagle","📊","You see it in CloudEagle","Results appear on your dashboard, and you get an alert if anything breaks."]];
+var LC={"You":"you","CloudEagle":"ce","Calendly":"cal"};
+function pDeploy(){var ok=S.sb==="pass";
+var h=`<h1>Deploy and monitor</h1><p class="sub">A person approves before anything runs against production.</p>
+<div class="card"><h3>Human approval</h3>${ok?'':'<div class="note">Pass the sandbox test first. <button class="btn2" data-p="4">Go to testing</button></div>'}
+<label class="rr"><input type="checkbox" id="appr" ${ok?'':'disabled'} ${S.appr?'checked':''}><div class="m"><b>I reviewed the code and the sandbox report.</b><small>I approve a production run (${ver()}) with read-only access to ${sel().length} data sets, refreshing ${S.freq.toLowerCase()}.</small></div></label>
+<div class="row"><button class="btn" id="dep" ${S.appr&&!S.prod?'':'disabled'}>Deploy to production</button>${S.prod?chip("live","Live as "+ver()):""}</div></div>`;
+if(S.prod)h+=`<div class="tiles"><div class="tile"><b>Healthy</b><span>Status</span></div><div class="tile"><b>24</b><span>Users synced (demo)</span></div><div class="tile"><b>${S.freq==="Daily"?"Tomorrow":S.freq==="Weekly"?"Next week":"Next month"}</b><span>Next run</span></div><div class="tile"><b>0</b><span>Open alerts</span></div></div>
+<div class="card scroll"><h3>Version history</h3><table><tr><th>Version</th><th>Change</th><th>Status</th></tr><tr><td>${ver()}</td><td>${S.fix?"AI pagination fix applied":"First release"}</td><td>${chip("live","Live")}</td></tr>${S.fix?'<tr><td>v'+S.vn+'</td><td>Initial generation</td><td>'+chip("","Superseded")+'</td></tr>':''}</table>
+<div class="row" style="margin-top:12px"><button class="btn2" id="rb">Roll back and take offline</button><span class="sub" style="margin:0">Alerts: failed runs, unusual volume, API changes. Audit trail records who approved ${ver()}.</span></div></div>`;
+return h}
+function paint(){var o=$("ov");if(!o)return;var d=S.dep,fin=d>=STEPS.length,c=STEPS[Math.min(d,STEPS.length-1)];
+o.innerHTML='<div class="ovc" role="dialog" aria-label="Deployment progress"><h2>'+(fin?'Calendly is connected':'Connecting Calendly…')+'</h2><p class="sub">'+(fin?'Everything worked. Data refreshes '+S.freq.toLowerCase()+'.':'Here’s what happens behind the scenes. You don’t need to do anything.')+'</p><div><span class="lane you">You</span><span class="lane ce">CloudEagle</span><span class="lane cal">Calendly</span></div><div class="flow">'+STEPS.map(function(s,i){return '<div class="node '+(i<d?'done':i===d?'cur':'')+'"><div class="ic '+LC[s[0]]+'">'+(i<d?'✓':s[1])+'</div><div><b>'+s[2]+'</b><small>'+s[0]+'</small></div></div>'}).join("")+'</div><div class="bar"><i style="width:'+Math.round(Math.min(d,6)/6*100)+'%"></i></div><div class="detail"><b>'+(fin?'Production confirmed: you’re live':'Step '+(d+1)+' of 6: '+c[2])+'</b><p>'+(fin?'Version '+ver()+' is running with read-only access to '+sel().length+' data sets ('+scopes().length+' permissions), refreshing '+S.freq.toLowerCase()+'. Approved by you on Dec 16, 2026. You can pause the integration or roll back at any time.':c[3])+'</p></div>'+(fin?'<div class="row"><button class="btn" id="dgo">View in Overview</button><button class="btn2" id="dcl">Close</button></div>':'')+'</div>';
+if(fin){S.prod=true;S.st="Live";render();$("dgo").onclick=function(){o.remove();go(0)};$("dcl").onclick=function(){o.remove()}}}
+function startDeploy(){if($("ov"))return;var o=document.createElement("div");o.id="ov";o.className="ov";document.body.appendChild(o);S.dep=0;paint();var t=setInterval(function(){S.dep++;paint();if(S.dep>=6)clearInterval(t)},1600)}
+
+function pSafe(){var C=[["🧠","Proposed model and why","Proposed choice: Claude Sonnet 5.5 via API (confirm the exact model ID and availability before building). Selection criteria: long-document understanding for API docs, structured output for the endpoint plan, multi-file code generation, code review ability, and clear plain-language explanations of errors. A stronger model such as Claude Opus 5.5 can run a second review pass. Any model that meets these criteria fits the same pipeline."],["📚","How documentation is supplied","The docs or OpenAPI file are fetched and parsed into endpoints, parameters and schemas. The model receives that parsed spec as context, so it works from the real API and not from memory. Endpoints missing from the spec are rejected."],["🔐","Credentials stay separate","Tokens go to an encrypted vault and are injected at run time. They are never part of a prompt, a generated file or a log."],["🛡️","Generated code is validated","Lint, secret scan, an allow-list of the documented API host, a ban on write calls, and an endpoint-versus-spec check run before any execution."],["📦","Sandbox is restricted","Isolated container, network limited to the app’s API host, time limit, read-only token, optional masked output."],["✍️","Human approval is enforced","Deploy is locked until a person has reviewed the code summary and a passing report. There is no auto-deploy path."],["↩️","Production can be rolled back","Every version is stored. One click restores the last working version, and the audit trail records who approved what."]];
+return `<h1>Safeguards and AI model</h1><p class="sub">Customers act as developers, so the product protects them by default.</p>
+<div class="card"><h3>The only path to production</h3><div class="row">${["AI generates","Security checks","Sandbox test","AI repair if needed","Human approval","Production","Monitoring"].map(function(x,i){return chip(i===4?"warn":"info",(i+1)+". "+x)}).join("")}</div></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">${C.map(function(c){return '<div class="card" style="margin:0"><div style="font-size:1.5rem">'+c[0]+'</div><h3>'+c[1]+'</h3><p class="sub" style="margin:0">'+c[2]+'</p></div>'}).join("")}</div>`}
+
+function unread(){return S.nf.filter(function(x){return x.u}).length}
+function pNotif(){var f=S.nfv||"all",L=S.nf.map(function(x,i){return [x,i]}).filter(function(p){return f==="all"||p[0].u});
+return `<h1>Notifications</h1><p class="sub">Alerts about your integrations, approvals and API changes.</p>
+<div class="row" style="justify-content:space-between;margin-bottom:12px"><div class="chips row">${[["all","All"],["unread","Unread ("+unread()+")"]].map(function(x){return '<button data-nf="'+x[0]+'" class="'+(f===x[0]?'on':'')+'">'+x[1]+'</button>'}).join("")}</div><div class="row"><button class="btn2" data-p="9">Notification preferences</button><button class="btn2" id="nall" ${unread()?'':'disabled'}>Mark all as read</button></div></div>
+${L.length?L.map(function(p){var x=p[0];return '<div class="card" style="'+(x.u?'border-left:4px solid var(--brand)':'')+'"><div class="row" style="justify-content:space-between"><div>'+chip(x.k,x.tag)+' <b>'+x.t+'</b></div><span class="sub" style="margin:0">'+x.w+'</span></div><p class="sub" style="margin:6px 0 10px">'+x.d+'</p><div class="row">'+(x.go!=null?'<button class="btn2" data-p="'+x.go+'">'+x.a+'</button>':'')+(x.u?'<button class="btn2" data-n="'+p[1]+'">Mark as read</button>':'')+'</div></div>'}).join(""):'<div class="card">You’re all caught up.</div>'}`}
+
+var FAQ=[["Can the AI change or delete data in my app?","No. Generated code is read-only, write calls are blocked by the security checks, and the token only holds read scopes."],["Why did my sandbox test fail?","Open Validate & Test. The AI diagnosis explains the likely cause and proposes a fix that you approve and re-run."],["Which permissions does an integration request?","Only the read-only scopes for the data you selected. The full list, with a reason for each, is in the Permission review."],["Does the AI ever see my API token?","No. Tokens are stored in an encrypted vault and injected at run time. They are never part of a prompt."],["How do I roll back a deployment?","Go to Deploy & Monitor and choose Roll back. The integration goes offline and the earlier version is kept."]];
+function pSupp(){return `<h1>Support</h1><p class="sub">Get help with integrations, permissions and testing.</p>
+<div class="tiles"><div class="tile"><b>Operational</b><span>Platform status (demo)</span></div><div class="tile"><b>&lt; 4 hours</b><span>Typical first reply</span></div><div class="tile"><b>${S.tk.length}</b><span>Your tickets</span></div></div>
+<div class="card"><h3>Frequently asked questions</h3>${FAQ.map(function(q){return '<details style="padding:9px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:600">'+q[0]+'</summary><p class="sub" style="margin:6px 0 0">'+q[1]+'</p></details>'}).join("")}</div>
+<div class="card"><h3>Contact support</h3><label class="l" for="sc">Topic</label><select id="sc"><option>Authentication or permissions</option><option>Sandbox test failed</option><option>Deployment or rollback</option><option>Billing</option><option>Something else</option></select>
+<label class="l" for="sm">How can we help?</label><input type="text" id="sm" placeholder="Describe the problem in a sentence or two"><div class="row" style="margin-top:12px"><button class="btn" id="tix">Send to support</button><span class="sub" style="margin:0">Never include tokens or passwords.</span></div></div>
+<div class="card scroll"><h3>Your tickets</h3><table><tr><th>Ticket</th><th>Topic</th><th>Status</th><th>Opened</th></tr>${S.tk.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+chip(r[2]==="Resolved"?"ok":"info",r[2])+'</td><td>'+r[3]+'</td></tr>'}).join("")}</table></div>`}
+
+function sw(k,label,desc,lock){return '<label class="rr"><div class="m"><b>'+label+'</b><small>'+desc+'</small></div><input type="checkbox" class="sw" data-sw="'+k+'" aria-label="'+label+'" '+(S.set[k]?'checked':'')+(lock?' disabled':'')+'></label>'}
+function sSel(k,arr){return '<select data-st="'+k+'">'+arr.map(function(x){return '<option'+(S.set[k]===x?' selected':'')+'>'+x+'</option>'}).join("")+'</select>'}
+var MODELS=[["Claude Sonnet (proposed)","Balanced choice: strong at long API docs, multi-file code and plain-language explanations."],["Claude Opus (proposed)","Most capable option, best for complex APIs and as a code reviewer. Slower and costlier."],["Claude Haiku (fast, low cost)","Fastest and cheapest. Suits simple, well-documented APIs and quick drafts."],["GPT (OpenAI)","General-purpose coding model from OpenAI. Check the exact model and availability."],["Gemini (Google)","Long-context model from Google, useful for very large documentation sets."],["Mistral (Mistral AI)","European provider with code-capable models, available hosted or self-managed."],["Llama (self-hosted)","Open-weight model you run yourself, so documentation and code never leave your infrastructure."]];
+function pSet(){var t=S.set;return `<h1>Settings</h1><p class="sub">Profile, notifications, safety defaults and team roles.</p>
+<div class="card"><h3>Profile</h3><div class="row"><div style="flex:1;min-width:200px"><label class="l" for="sn">Name</label><input type="text" id="sn" data-st="name" value="${t.name}"></div><div style="flex:1;min-width:200px"><label class="l" for="se">Work email</label><input type="text" id="se" data-st="email" value="${t.email}"></div></div></div>
+<div class="card"><h3>Notification preferences</h3>${sw("nFail","Failed or skipped runs","Tell me when a sync fails or leaves out records.")}${sw("nAppr","Approval requests","Tell me when an integration is waiting for approval.")}${sw("nApi","API changes","Tell me when an app’s documentation changes.")}${sw("nWeekly","Weekly summary","One email each Monday with integration health.")}<label class="l" for="ch">Deliver by</label>${sSel("chan",["Email","Slack","Email and Slack"])}</div>
+<div class="card"><h3>Safety defaults</h3>${sw("ro","Read-only access by default","New integrations request read scopes only. Always on.",1)}${sw("needappr","Human approval before production","Nothing deploys without a person’s approval. Always on.",1)}${sw("mask","Mask names and emails in sandbox output","Protects personal data in test reports.")}<label class="l" for="to">Sandbox time limit</label>${sSel("timeout",["30 seconds","60 seconds","120 seconds"])}</div>
+<div class="card"><h3>AI assistant</h3><label class="l" for="md">Code generation model (proposed)</label>${sSel("model",MODELS.map(function(m){return m[0]}))}<p class="sub" style="margin:6px 0 10px">${MODELS.filter(function(m){return m[0]===t.model})[0][1]}</p>${sw("opus","Second AI review pass","A stronger model reviews the generated code before testing.")}</div>
+<div class="card scroll"><h3>Team and roles</h3><table><tr><th>Member</th><th>Role</th><th>Can approve deploys</th></tr><tr><td>Animesh Patra</td><td>${chip("info","Admin")}</td><td>Yes</td></tr><tr><td>Rahul M.</td><td>${chip("info","Approver")}</td><td>Yes</td></tr><tr><td>Jordan Lee</td><td>${chip("","Viewer")}</td><td>No</td></tr></table><div class="row" style="margin-top:12px"><button class="btn2" id="inv">Invite member</button><span class="sub" style="margin:0">Only Admins and Approvers can approve production deploys.</span></div></div>
+<div class="card"><h3>Appearance</h3><label class="l" for="th">Theme</label>${sSel("theme",["System","Light","Dark"])}</div>
+<button class="btn" id="save">Save settings</button>`}
+
+function bind(){
+document.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){go(+b.dataset.p)}});
+document.querySelectorAll("[data-a]").forEach(function(b){b.onclick=function(){S.app=b.dataset.a;render()}});
+document.querySelectorAll("[data-h]").forEach(function(b){b.onclick=function(){S.hist=b.dataset.h;render()}});
+document.querySelectorAll("[data-s]").forEach(function(c){c.onchange=function(){S[c.dataset.s]=c.value;if(c.dataset.s==="authKind")S.authOk=false;render()}});
+if($("url"))$("url").onchange=function(){S.url=$("url").value};
+if($("aok"))$("aok").onchange=function(){S.authOk=$("aok").checked;render()};
+if($("an"))$("an").onclick=function(){S.run=true;S.an=0;S.st="Analyzing";render();var t=setInterval(function(){S.an++;if(S.an>=4){S.run=false;S.st="Draft";clearInterval(t)}render()},850)};
+document.querySelectorAll("[data-u]").forEach(function(b){b.onclick=function(){var u=UCS.filter(function(x){return x[0]===b.dataset.u})[0];S.uc=u[0];S.data={};u[4].forEach(function(k){S.data[k]=1});render()}});
+document.querySelectorAll("[data-k]").forEach(function(c){c.onchange=function(){S.data[c.dataset.k]=c.checked?1:0;S.uc="";render()}});
+if($("gen"))$("gen").onclick=function(){$("gen").textContent="Generating…";$("gen").disabled=true;setTimeout(function(){S.st="Generated";S.sb="idle";S.log="";S.appr=false;S.vn=1;S.fix=0;S.tab=0;go(3)},1000)};
+document.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){S.tab=+b.dataset.t;render()}});
+if($("regen"))$("regen").onclick=function(){S.vn++;S.fix=0;S.sb="idle";S.log="";S.appr=false;render();toast("Regenerated as "+ver())};
+if($("zip"))$("zip").onclick=function(){toast("Demo: the product downloads these files as a ZIP")};
+if($("anon"))$("anon").onchange=function(){S.anon=$("anon").checked};
+if($("bug"))$("bug").onchange=function(){S.bug=$("bug").checked};
+if($("run"))$("run").onclick=runSb;
+if($("fix"))$("fix").onclick=function(){S.fix++;S.bug=false;toast("Fix applied: now "+ver());runSb()};
+if($("appr"))$("appr").onchange=function(){S.appr=$("appr").checked;S.st=S.appr?"Approved":"Testing";render()};
+document.querySelectorAll("[data-n]").forEach(function(b){b.onclick=function(){S.nf[+b.dataset.n].u=0;render()}});
+document.querySelectorAll("[data-nf]").forEach(function(b){b.onclick=function(){S.nfv=b.dataset.nf;render()}});
+if($("nall"))$("nall").onclick=function(){S.nf.forEach(function(x){x.u=0});render();toast("All caught up")};
+document.querySelectorAll("[data-sw]").forEach(function(c){c.onchange=function(){S.set[c.dataset.sw]=c.checked?1:0;if(c.dataset.sw==="mask")S.anon=c.checked}});
+document.querySelectorAll("[data-st]").forEach(function(c){c.onchange=function(){S.set[c.dataset.st]=c.value;if(c.dataset.st==="model")render();if(c.dataset.st==="theme"){if(c.value==="System")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",c.value.toLowerCase())}}});
+if($("save"))$("save").onclick=function(){toast("Settings saved (demo)")};
+if($("inv"))$("inv").onclick=function(){toast("Demo: the product sends an invitation email")};
+if($("tix"))$("tix").onclick=function(){var m=$("sm").value.trim();if(!m){toast("Please describe the problem first");return}S.tk.unshift(["CE-"+(2041+S.tk.length),$("sc").value,"Open","Dec 16"]);render();toast("Ticket created (demo). We’ll reply by email.")};
+if($("dep"))$("dep").onclick=startDeploy;
+if($("rb"))$("rb").onclick=function(){S.prod=false;S.appr=false;S.st="Generated";render();toast("Rolled back. Integration is offline.")};
+}
+function runSb(){S.sb="running";S.st="Testing";S.log="";S.appr=false;render();var b=S.bug;
+var L=["Starting sandbox container (network: api.calendly.com only)…","Auth: token accepted, scopes verified","GET /users/me -> 200","GET /organization_memberships -> 200 (page 1)","GET /organization_memberships -> 429, waiting 2s","GET /organization_memberships -> 200 (page 2, last)","GET /scheduled_events -> 200 (page 1)",b?"GET /scheduled_events -> 200 (page 2 identical to page 1: 100 duplicates)":"GET /scheduled_events -> 200 (page 2, last)","Privacy: token not found in logs, 0 write calls",b?"FAIL: pagination test (demo)":"PASS in 6.4s (demo)"],i=0;
+var t=setInterval(function(){S.log=(S.log?S.log+"\n":"")+L[i];var l=$("log");if(l)l.textContent=S.log;i++;if(i>=L.length){clearInterval(t);S.sb=b?"fail":"pass";render()}},330)}
+render();
+</script>
+</body>
+</html>
